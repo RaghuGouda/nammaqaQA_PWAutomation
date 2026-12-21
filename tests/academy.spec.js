@@ -1,34 +1,23 @@
-// @ts-check
-import { test, expect } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { pageObjects as test } from "../src/fixtures/pageObjects.fixture.js";
+import academyData from "../testdata/academyData.json" with {type:'json'};
 
-import {HomePage} from '../src/pages/HomePage.js'
-import { AcademyPage } from '../src/pages/AcademyPage.js';
 
 test('learner can view Software Testing track details on nAcademy', async ({
-  page,
+  page,homePage,academyPage,
 }) => {
-  // Arrange
-  const expected = {
-    heading: 'Software Testing',
-    enrollLinkText: 'Enroll in Software Testing →',
-  };
-
-  const home= new HomePage(page)
-  const academy = new AcademyPage(page)
-
-
   //ACT
   await page.goto('https://www.nammaqa.com/');
-  await home.dismisspopUp()
-  await home.openAcademy()
+  await homePage.dismisspopUp()
+  await homePage.openAcademy()
 
-  await academy.verifyacademyHeading()
+  await academyPage.verifyacademyHeading()
 
-  await academy.openTrackCard()
+  await academyPage.openTrackCard()
 
   //Assert
 
-expect(await academy.actualResponse()).toEqual(expected)
+  expect(await academyPage.actualResponse()).toEqual(academyData.track_card)
   
 });
 

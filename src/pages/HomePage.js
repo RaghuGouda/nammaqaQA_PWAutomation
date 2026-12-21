@@ -1,5 +1,6 @@
 
-class HomePage{
+export class HomePage{
+    /** @param {import('@playwright/test').Page} page */
     constructor(page){
         this.page= page
           this.nav = page.getByRole('navigation', { name: 'Main navigation' });
@@ -8,7 +9,11 @@ class HomePage{
     }
 
     async dismisspopUp(){
-    await this.close.waitFor({state:'visible',timeout:2000,})
+        try {
+        await this.close.waitFor({state:'visible',timeout:3000})            
+        } catch  {
+           return 
+        }
     await this.close.click()
     }
 
@@ -16,4 +21,5 @@ class HomePage{
         await this.academyLink.click()
     }
 }
-module.exports = {HomePage}
+
+
