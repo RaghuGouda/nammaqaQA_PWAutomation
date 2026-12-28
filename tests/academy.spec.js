@@ -7,8 +7,7 @@ test('learner can view Software Testing track details on nAcademy', async ({
   page,homePage,academyPage,
 }) => {
   //ACT
-  await page.goto('https://www.nammaqa.com/');
-  await homePage.dismisspopUp()
+  await homePage.goTowebsiteWithoutPopUp()
   await homePage.openAcademy()
 
   await academyPage.verifyacademyHeading()
