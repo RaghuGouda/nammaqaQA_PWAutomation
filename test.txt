@@ -1,0 +1,32 @@
+1. POM 
+multi page , single role or two --> POM
+
+2.ScreenPlay
+multi page , multi role or two(customer, provider., admin, etc)
+
+await actor.customer(){
+login()
+add product,
+add cart
+}
+await actor.provider(){
+    login
+    add product ...
+}
+
+3.app action
+function login(){
+    const username= locator username
+    const username= locator password
+    username.fill('name')
+    password.fill('password')
+    login.click()
+}
+
+4.page component -> button, nav 
+
+5. keyword driven 
+6. data driven
+7. hybrid
+
+
